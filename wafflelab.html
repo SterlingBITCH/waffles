@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waffle Lab — Create it. Eat it. Post it.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #7a0c0c;
+    --deep: #5a0808;
+    --blush: #f2c4c4;
+    --soft-pink: #f9e8e8;
+    --cream: #fff5f0;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--crimson);
+    color: var(--blush);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(90, 8, 8, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(242,196,196,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--blush);
+    text-decoration: none;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    color: var(--blush);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  nav ul a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+
+  /* Heart background shapes */
+  .hero::before, .hero::after {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border: 1.5px solid rgba(242,196,196,0.12);
+    border-radius: 50% 50% 0 0;
+    transform: rotate(-45deg);
+    animation: heartbeat 4s ease-in-out infinite;
+  }
+  .hero::before { top: -120px; left: 50%; transform: translateX(-50%) rotate(-45deg); }
+  .hero::after { top: -80px; left: 50%; transform: translateX(-50%) rotate(-45deg); width: 800px; height: 800px; animation-delay: 0.5s; }
+
+  @keyframes heartbeat {
+    0%, 100% { opacity: 0.12; }
+    50% { opacity: 0.22; }
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(7rem, 18vw, 16rem);
+    line-height: 0.88;
+    letter-spacing: 4px;
+    color: var(--blush);
+    text-align: center;
+    animation: fadeUp 1s ease 0.4s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: rgba(242,196,196,0.55);
+    margin-top: 1.8rem;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+
+  .hero-scroll {
+    margin-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.4;
+    animation: fadeUp 1s ease 1s both;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: var(--blush);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+  @keyframes scrollAnim {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 7rem 6rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    letter-spacing: 2px;
+    color: var(--blush);
+    line-height: 0.9;
+    margin-bottom: 3rem;
+  }
+
+  .section-label span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 4px;
+    color: rgba(242,196,196,0.5);
+    margin-bottom: 0.5rem;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(242,196,196,0.3), transparent);
+    margin: 0 0 5rem;
+  }
+
+  /* PROBLEM */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+  }
+
+  .prob-card {
+    background: rgba(242,196,196,0.04);
+    border: 1px solid rgba(242,196,196,0.1);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .prob-card:hover { background: rgba(242,196,196,0.08); }
+  .prob-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(242,196,196,0.07);
+    line-height: 1;
+  }
+
+  .prob-card p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(242,196,196,0.8);
+  }
+
+  /* DATA */
+  .data-section { background: var(--deep); margin: 0; padding: 7rem 6rem; max-width: none; }
+  .data-inner { max-width: 1400px; margin: 0 auto; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 2rem;
+    border: 1px solid rgba(242,196,196,0.12);
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--blush);
+    display: block;
+  }
+
+  .stat p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: rgba(242,196,196,0.6);
+    margin-top: 0.5rem;
+  }
+
+  /* SOLUTION */
+  .solution-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .solution-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .solution-list li {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    font-size: 1rem;
+    color: rgba(242,196,196,0.8);
+    line-height: 1.6;
+  }
+
+  .solution-list li::before {
+    content: '♥';
+    color: var(--blush);
+    font-size: 0.9rem;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .quote-block {
+    padding: 3rem;
+    border-left: 3px solid var(--blush);
+    background: rgba(242,196,196,0.04);
+  }
+
+  .quote-block blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--blush);
+  }
+
+  /* MENU / MVP */
+  .menu-section { background: rgba(0,0,0,0.2); margin: 0; padding: 7rem 6rem; max-width: none; }
+  .menu-inner { max-width: 1400px; margin: 0 auto; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .menu-card {
+    padding: 2.5rem;
+    border: 1px solid rgba(242,196,196,0.15);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+  .menu-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(242,196,196,0.4);
+  }
+
+  .menu-card.sweet { background: linear-gradient(135deg, rgba(242,196,196,0.08), transparent); }
+  .menu-card.savory { background: linear-gradient(135deg, rgba(160,100,60,0.08), transparent); }
+
+  .menu-type {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .menu-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--blush);
+    margin-bottom: 0.8rem;
+  }
+
+  .menu-desc {
+    font-size: 0.9rem;
+    color: rgba(242,196,196,0.6);
+    line-height: 1.5;
+  }
+
+  .menu-emoji {
+    font-size: 2.5rem;
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    opacity: 0.3;
+  }
+
+  /* PROFITABILITY */
+  .profit-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .profit-block h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--blush);
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(242,196,196,0.15);
+  }
+
+  .profit-block ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .profit-block ul li {
+    font-size: 0.9rem;
+    color: rgba(242,196,196,0.7);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .profit-block ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    opacity: 0.4;
+  }
+
+  /* TEAM */
+  .team-section { background: var(--deep); margin: 0; padding: 7rem 6rem; max-width: none; }
+  .team-inner { max-width: 1400px; margin: 0 auto; }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    margin-top: 4rem;
+    background: rgba(242,196,196,0.08);
+  }
+
+  .team-card {
+    background: var(--deep);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .team-card:hover { background: rgba(242,196,196,0.05); }
+
+  .team-icon {
+    width: 60px; height: 60px;
+    border: 1px solid rgba(242,196,196,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 1.5rem;
+  }
+
+  .team-role {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    color: var(--blush);
+    margin-bottom: 0.8rem;
+  }
+
+  .team-desc {
+    font-size: 0.8rem;
+    color: rgba(242,196,196,0.5);
+    line-height: 1.6;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 10rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '♥';
+    position: absolute;
+    font-size: 40rem;
+    color: rgba(242,196,196,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: serif;
+    animation: heartbeat 4s ease-in-out infinite;
+  }
+
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 9vw, 9rem);
+    letter-spacing: 3px;
+    color: var(--blush);
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-section p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: rgba(242,196,196,0.5);
+    margin-top: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid rgba(242,196,196,0.1);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: rgba(242,196,196,0.3);
+    text-transform: uppercase;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1rem; }
+    section, .data-section, .menu-section, .team-section { padding: 4rem 1.5rem; }
+    .problem-grid, .solution-layout, .stats-row, .profit-cols { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">WaffleLab</a>
+  <ul>
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#solucion">Solución</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-tagline">Santo Domingo · 2025</p>
+  <h1 class="hero-title">WAFFLE<br>LAB</h1>
+  <p class="hero-sub">Create it &nbsp;·&nbsp; Eat it &nbsp;·&nbsp; Post it</p>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="section-label">
+    <span>01 — El problema</span>
+    Problemática
+  </div>
+  <div class="divider"></div>
+  <div class="problem-grid">
+    <div class="prob-card" data-num="01">
+      <p>La comida rápida actual es <strong>monótona y poco innovadora</strong> — sin espacio para la creatividad del cliente.</p>
+    </div>
+    <div class="prob-card" data-num="02">
+      <p>Falta de lugares donde el cliente pueda <strong>personalizar completamente</strong> su experiencia gastronómica.</p>
+    </div>
+    <div class="prob-card" data-num="03">
+      <p>Los jóvenes buscan experiencias que sean ricas + visuales + <strong>compartibles en redes sociales</strong>.</p>
+    </div>
+    <div class="prob-card" data-num="04">
+      <p>Escasez de opciones de <strong>waffles salados y gourmet</strong>. Pocos negocios combinan comida + entretenimiento + contenido digital.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DATOS -->
+<div class="data-section">
+  <div class="data-inner">
+    <div class="section-label">
+      <span>02 — Datos clave</span>
+      El Mercado
+    </div>
+    <div class="divider"></div>
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num">70%</span>
+        <p>de jóvenes elige lugares basándose en lo que ve en Instagram y TikTok</p>
+      </div>
+      <div class="stat">
+        <span class="stat-num">↑</span>
+        <p>El consumo de comida por delivery ha crecido gracias a apps como Uber Eats</p>
+      </div>
+      <div class="stat">
+        <span class="stat-num">✦</span>
+        <p>Los negocios "aesthetic" generan más interacción y visitas orgánicas</p>
+      </div>
+      <div class="stat">
+        <span class="stat-num">∞</span>
+        <p>La tendencia "food experience" está creciendo — no solo comer, sino vivir algo diferente</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOLUCIÓN -->
+<section id="solucion">
+  <div class="section-label">
+    <span>03 — La respuesta</span>
+    Solución
+  </div>
+  <div class="divider"></div>
+  <div class="solution-layout">
+    <ul class="solution-list">
+      <li>El cliente <strong>diseña su propio waffle desde cero</strong>, con control total sobre ingredientes y presentación.</li>
+      <li>Puede elegir entre <strong>waffles dulces, salados o mixtos</strong> según su antojo.</li>
+      <li>El local está diseñado para ser <strong>instagrameable</strong>: luces, neón, colores y ambientes únicos.</li>
+      <li>Se combina comida con una <strong>experiencia divertida y creativa</strong> que va más allá de comer.</li>
+      <li>Se incentiva el <strong>contenido en redes sociales</strong> con frases virales y retos digitales.</li>
+    </ul>
+    <div class="quote-block">
+      <blockquote>"Si no lo subiste, ¿de verdad lo comiste?"</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<div class="menu-section" id="menu">
+  <div class="menu-inner">
+    <div class="section-label">
+      <span>04 — MVP</span>
+      El Menú
+    </div>
+    <div class="divider"></div>
+    <div class="menu-grid">
+      <div class="menu-card sweet">
+        <div class="menu-type">Dulce</div>
+        <div class="menu-name">Berry Queen</div>
+        <div class="menu-desc">Fresas frescas, crema batida y chocolate blanco derretido</div>
+        <div class="menu-emoji">🍓</div>
+      </div>
+      <div class="menu-card sweet">
+        <div class="menu-type">Dulce</div>
+        <div class="menu-name">Choco Explosion</div>
+        <div class="menu-desc">Nutella + brownie desmigado + chispas de chocolate</div>
+        <div class="menu-emoji">🍫</div>
+      </div>
+      <div class="menu-card sweet">
+        <div class="menu-type">Dulce</div>
+        <div class="menu-name">Tropical Glow</div>
+        <div class="menu-desc">Guineo, miel de abeja y coco rallado tostado</div>
+        <div class="menu-emoji">🍌</div>
+      </div>
+      <div class="menu-card savory">
+        <div class="menu-type">Salado</div>
+        <div class="menu-name">Cheesy Boss</div>
+        <div class="menu-desc">Queso fundido derretido con bacon crujiente</div>
+        <div class="menu-emoji">🧀</div>
+      </div>
+      <div class="menu-card savory">
+        <div class="menu-type">Salado</div>
+        <div class="menu-name">Chicken Crunch</div>
+        <div class="menu-desc">Pollo crispy dorado con salsa especial de la casa</div>
+        <div class="menu-emoji">🍗</div>
+      </div>
+      <div class="menu-card" style="background: rgba(242,196,196,0.05); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+        <div class="menu-name" style="font-size:1.4rem;">+ Toppings</div>
+        <div class="menu-desc" style="margin-top:0.5rem;">Personaliza tu waffle con extras premium a tu gusto</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RENTABILIDAD -->
+<section id="rentabilidad">
+  <div class="section-label">
+    <span>05 — Finanzas</span>
+    Rentabilidad
+  </div>
+  <div class="divider"></div>
+  <div class="profit-cols">
+    <div class="profit-block">
+      <h3>Ingresos</h3>
+      <ul>
+        <li>Venta directa en local</li>
+        <li>Combos waffle + bebida</li>
+        <li>Delivery por apps</li>
+        <li>Ediciones especiales temáticas</li>
+      </ul>
+    </div>
+    <div class="profit-block">
+      <h3>Estrategias</h3>
+      <ul>
+        <li>Waffle premium personalizable</li>
+        <li>Promo 2x1 los martes</li>
+        <li>Combo pareja especial</li>
+        <li>Retos virales en TikTok</li>
+      </ul>
+    </div>
+    <div class="profit-block">
+      <h3>Escalabilidad</h3>
+      <ul>
+        <li>Iniciar con food truck</li>
+        <li>Abrir sucursales propias</li>
+        <li>Modelo de franquicia</li>
+        <li>Marca nacional reconocida</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<div class="team-section" id="equipo">
+  <div class="team-inner">
+    <div class="section-label">
+      <span>06 — Las personas</span>
+      Equipo
+    </div>
+    <div class="divider"></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-icon">👨‍🍳</div>
+        <div class="team-role">Chef de Producción</div>
+        <div class="team-desc">Waffle Maker — prepara los waffles con calidad, rapidez y buena presentación. Crea nuevas recetas.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-icon">🎨</div>
+        <div class="team-role">Diseñador de Experiencia</div>
+        <div class="team-desc">Customer Experience — cuida la decoración, luces y ambiente para que el local sea único e instagrameable.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-icon">📱</div>
+        <div class="team-role">Community Manager</div>
+        <div class="team-desc">Marketing Digital — maneja Instagram y TikTok, crea contenido y conecta con los clientes online.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-icon">💰</div>
+        <div class="team-role">Administrador Financiero</div>
+        <div class="team-desc">Controla ingresos, gastos, precios y rentabilidad. Toma decisiones estratégicas para el crecimiento.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-icon">🤝</div>
+        <div class="team-role">Atención al Cliente</div>
+        <div class="team-desc">Recibe clientes, toma pedidos, recomienda combinaciones y asegura una experiencia amigable.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Create it.<br>Eat it.<br>Post it.</h2>
+  <p>WaffleLab — Santo Domingo, RD</p>
+</div>
+
+<footer>
+  <p>© 2025 Waffle Lab &nbsp;·&nbsp; Luna De La Rocha &nbsp;·&nbsp; Jose Sterling Berroa &nbsp;·&nbsp; Jamie Cabral &nbsp;·&nbsp; Omar Leonel Diaz &nbsp;·&nbsp; Diego Padron</p>
+</footer>
+
+</body>
+</html>
